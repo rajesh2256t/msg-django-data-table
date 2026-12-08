@@ -6,119 +6,126 @@
 <link rel="stylesheet" href="{% static 'employees/style.css' %}">
 </head>
 <body>
-<h1>Employee List</h1>
-{% if messages %}
+    <div class="container">
+    <div class="page-header">
+        <h1>Employee List</h1>
+        <p class="subtitle">Manage your team members, employee details, and department records in one place.</p>
+    </div>
+</div>
+    {% if messages %}
     <ul class="messages">
         {% for message in messages %}
             <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
         {% endfor %}
     </ul>
 {% endif %}
-<p>Showing {{ start_index }}–{{ end_index }} of {{ total_count }} employees</p>
-<form method="GET">
-    <input type="text" name="search" placeholder="Search employees..." value="{{ search_query }}">
-    <select name="department">
-    <option value="">All Departments</option>
-    <option value="Engineering" {% if department == "Engineering" %}selected{% endif %}>Engineering</option>
-    <option value="Marketing" {% if department == "Marketing" %}selected{% endif %}>Marketing</option>
-    <option value="Sales" {% if department == "Sales" %}selected{% endif %}>Sales</option>
-    <option value="Human Resources" {% if department == "Human Resources" %}selected{% endif %}>Human Resources</option>
-    <option value="Finance" {% if department == "Finance" %}selected{% endif %}>Finance</option>
-    <option value="Operations" {% if department == "Operations" %}selected{% endif %}>Operations</option>
-    <option value="Customer Support" {% if department == "Customer Support" %}selected{% endif %}>Customer Support</option>
-    <option value="Product Management" {% if department == "Product Management" %}selected{% endif %}>Product Management</option>
-    <option value="Design" {% if department == "Design" %}selected{% endif %}>Design</option>
-    <option value="IT" {% if department == "IT" %}selected{% endif %}>IT</option>
-    <option value="Legal" {% if department == "Legal" %}selected{% endif %}>Legal</option>
-    <option value="Research and Development" {% if department == "Research and Development" %}selected{% endif %}>Research and Development</option>
-    <option value="Data Science" {% if department == "Data Science" %}selected{% endif %}>Data Science</option>
-    <option value="Artificial Intelligence" {% if department == "Artificial Intelligence" %}selected{% endif %}>Artificial Intelligence</option>
-    <option value="Machine Learning" {% if department == "Machine Learning" %}selected{% endif %}>Machine Learning</option>
-    <option value="Cybersecurity" {% if department == "Cybersecurity" %}selected{% endif %}>Cybersecurity</option>
-    <option value="Web Development" {% if department == "Web Development" %}selected{% endif %}>Web Development</option>
-    <option value="Cloud Computing" {% if department == "Cloud Computing" %}selected{% endif %}>Cloud Computing</option>
-    <option value="Blockchain Technology" {% if department == "Blockchain Technology" %}selected{% endif %}>Blockchain Technology</option>
-    <option value="DevOps Engineering" {% if department == "DevOps Engineering" %}selected{% endif %}>DevOps Engineering</option>
-    <option value="Business Development" {% if department == "Business Development" %}selected{% endif %}>Business Development</option>
-    <option value="Quality Assurance" {% if department == "Quality Assurance" %}selected{% endif %}>Quality Assurance</option>
-    <option value="Supply Chain Management" {% if department == "Supply Chain Management" %}selected{% endif %}>Supply Chain Management</option>
-    <option value="Public Relations" {% if department == "Public Relations" %}selected{% endif %}>Public Relations</option>
-    <option value="Training and Development" {% if department == "Training and Development" %}selected{% endif %}>Training and Development</option>
-    <option value="Event Planning" {% if department == "Event Planning" %}selected{% endif %}>Event Planning</option>
-    <option value="Mobile App Development" {% if department == "Mobile App Development" %}selected{% endif %}>Mobile App Development</option>
-    <option value="Game Development" {% if department == "Game Development" %}selected{% endif %}>Game Development</option>
-    <option value="Virtual Reality" {% if department == "Virtual Reality" %}selected{% endif %}>Virtual Reality</option>
-    <option value="Augmented Reality" {% if department == "Augmented Reality" %}selected{% endif %}>Augmented Reality</option>
-</select>
-<select name="per_page">
-    <option value="10" {% if per_page == 10 %}selected{% endif %}>10</option>
-    <option value="25" {% if per_page == 25 %}selected{% endif %}>25</option>
-    <option value="50" {% if per_page == 50 %}selected{% endif %}>50</option>
-</select>
-<button type="submit">Search</button>
-</form>
-<div class="mobile-cards">
-    {% for employee in employees %}
-    <div class="employee-card">
-        <p><strong>S.No.:</strong> {{ forloop.counter0|add:employees.start_index }}</p>
-        <p><strong>Name:</strong> {{ employee.name }}</p>
-        <p><strong>Email:</strong> {{ employee.email }}</p>
-        <p><strong>Role:</strong> {{ employee.role }}</p>
-        <p><strong>Joined On:</strong> {{ employee.joined_on }}</p>
-        <p><strong>Department:</strong> {{ employee.department }}</p>
-        <p><strong>Salary:</strong> {{ employee.salary }}</p>
-    </div>
-    {% empty %}
-    <p>No employees found!</p>
-    {% endfor %}
-    </div>
-<table>
-    <thead>
-        <tr>
-            <th>S.No.</th>
-            <th><a href="?search={{ search_query }}&department={{ department }}&sort={% if sort_by == 'name' %}-name{% else %}name{% endif %}&per_page={{ per_page }}">Name {% if sort_by == 'name' %}▲{% elif sort_by == '-name' %}▼{% endif %}</a></th>
-            <th>Email</th>
-            <th>role</th>
-            <th><a href="?search={{ search_query }}&department={{ department }}&sort={% if sort_by == 'joined_on' %}-joined_on{% else %}joined_on{% endif %}&per_page={{ per_page }}">Joined On {% if sort_by == 'joined_on' %}▲{% elif sort_by == '-joined_on' %}▼{% endif %}</a></th>
-            <th>department</th> 
-            <th><a href="?search={{ search_query }}&department={{ department }}&sort={% if sort_by == 'salary' %}-salary{% else %}salary{% endif %}&per_page={{ per_page }}">Salary {% if sort_by == 'salary' %}▲{% elif sort_by == '-salary' %}▼{% endif %}</a></th>
-        </tr>
-        </thead>
-    <tbody>
-        {% for employee in employees %}
-        <tr>
-            <td>{{ forloop.counter0|add:employees.start_index }}</td>
-            <td>{{ employee.name }}</td>
-            <td>{{ employee.email }}</td>
-            <td>{{ employee.role }}</td>
-            <td>{{ employee.joined_on }}</td>
-            <td>{{ employee.department }}</td>
-            <td>{{ employee.salary }}</td>
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="7">No employees found!</td>
-        </tr>
-
-        {% endfor %}
-    </tbody>
-</table>
-<div>
-    {% if employees.has_previous %}
-    <a href="?search={{ search_query }}&department={{ department }}&sort={{ sort_by }}&per_page={{ per_page }}&page={{ employees.previous_page_number }}">Previous</a>
-{% endif %}
-
-    {% for num in employees.paginator.page_range %}
-        {% if employees.number == num %}
-            <strong>{{ num }}</strong>
-        {% else %}
-            <a href="?search={{ search_query }}&department={{ department }}&sort={{ sort_by }}&per_page={{ per_page }}&page={{ num }}">{{ num }}</a>
-        {% endif %}
-    {% endfor %}
-
-{% if employees.has_next %}
-    <a href="?search={{ search_query }}&department={{ department }}&sort={{ sort_by }}&per_page={{ per_page }}&page={{ employees.next_page_number }}">Next</a>
-{% endif %}
+<p class="record-count">Showing {{ start_index }}–{{ end_index }} of {{ total_count }} employees</p>
+<div class="filter-section">
+    <form method="GET">
+        <input type="text" name="search" placeholder="Search employees..." value="{{ search_query }}">
+        <select name="department">
+            <option value="">All Departments</option>
+            <option value="Engineering" {% if department == "Engineering" %}selected{% endif %}>Engineering</option>
+            <option value="Marketing" {% if department == "Marketing" %}selected{% endif %}>Marketing</option>
+            <option value="Sales" {% if department == "Sales" %}selected{% endif %}>Sales</option>
+            <option value="Human Resources" {% if department == "Human Resources" %}selected{% endif %}>Human Resources</option>
+            <option value="Finance" {% if department == "Finance" %}selected{% endif %}>Finance</option>
+            <option value="Operations" {% if department == "Operations" %}selected{% endif %}>Operations</option>
+            <option value="Customer Support" {% if department == "Customer Support" %}selected{% endif %}>Customer Support</option>
+            <option value="Product Management" {% if department == "Product Management" %}selected{% endif %}>Product Management</option>
+            <option value="Design" {% if department == "Design" %}selected{% endif %}>Design</option>
+            <option value="IT" {% if department == "IT" %}selected{% endif %}>IT</option>
+            <option value="Legal" {% if department == "Legal" %}selected{% endif %}>Legal</option>
+            <option value="Research and Development" {% if department == "Research and Development" %}selected{% endif %}>Research and Development</option>
+            <option value="Data Science" {% if department == "Data Science" %}selected{% endif %}>Data Science</option>
+            <option value="Artificial Intelligence" {% if department == "Artificial Intelligence" %}selected{% endif %}>Artificial Intelligence</option>
+            <option value="Machine Learning" {% if department == "Machine Learning" %}selected{% endif %}>Machine Learning</option>
+            <option value="Cybersecurity" {% if department == "Cybersecurity" %}selected{% endif %}>Cybersecurity</option>
+            <option value="Web Development" {% if department == "Web Development" %}selected{% endif %}>Web Development</option>
+            <option value="Cloud Computing" {% if department == "Cloud Computing" %}selected{% endif %}>Cloud Computing</option>
+            <option value="Blockchain Technology" {% if department == "Blockchain Technology" %}selected{% endif %}>Blockchain Technology</option>
+            <option value="DevOps Engineering" {% if department == "DevOps Engineering" %}selected{% endif %}>DevOps Engineering</option>
+            <option value="Business Development" {% if department == "Business Development" %}selected{% endif %}>Business Development</option>
+            <option value="Quality Assurance" {% if department == "Quality Assurance" %}selected{% endif %}>Quality Assurance</option>
+            <option value="Supply Chain Management" {% if department == "Supply Chain Management" %}selected{% endif %}>Supply Chain Management</option>
+            <option value="Public Relations" {% if department == "Public Relations" %}selected{% endif %}>Public Relations</option>
+            <option value="Training and Development" {% if department == "Training and Development" %}selected{% endif %}>Training and Development</option>
+            <option value="Event Planning" {% if department == "Event Planning" %}selected{% endif %}>Event Planning</option>
+            <option value="Mobile App Development" {% if department == "Mobile App Development" %}selected{% endif %}>Mobile App Development</option>
+            <option value="Game Development" {% if department == "Game Development" %}selected{% endif %}>Game Development</option>
+            <option value="Virtual Reality" {% if department == "Virtual Reality" %}selected{% endif %}>Virtual Reality</option>
+            <option value="Augmented Reality" {% if department == "Augmented Reality" %}selected{% endif %}>Augmented Reality</option>
+        </select>
+            <select name="per_page">
+            <option value="10" {% if per_page == 10 %}selected{% endif %}>10</option>
+            <option value="25" {% if per_page == 25 %}selected{% endif %}>25</option>
+            <option value="50" {% if per_page == 50 %}selected{% endif %}>50</option>
+        </select>
+        <button type="submit">Search</button>
+    </form>
 </div>
-</body>
-</html>
+    <div class="mobile-cards">
+        {% for employee in employees %}
+        <div class="employee-card">
+            <p><strong>S.No.:</strong> {{ forloop.counter0|add:employees.start_index }}</p>
+            <p><strong>Name:</strong> {{ employee.name }}</p>
+            <p><strong>Email:</strong> {{ employee.email }}</p>
+            <p><strong>Role:</strong> {{ employee.role }}</p>
+            <p><strong>Joined On:</strong> {{ employee.joined_on }}</p>
+            <p><strong>Department:</strong> {{ employee.department }}</p>
+            <p><strong>Salary:</strong> {{ employee.salary }}</p>
+        </div>
+        {% empty %}
+        <p>No employees found!</p>
+        {% endfor %}
+        </div>
+    <table>
+        <thead>
+            <tr>
+                <th>S.No.</th>
+                <th><a href="?search={{ search_query }}&department={{ department }}&sort={% if sort_by == 'name' %}-name{% else %}name{% endif %}&per_page={{ per_page }}">Name {% if sort_by == 'name' %}▲{% elif sort_by == '-name' %}▼{% endif %}</a></th>
+                <th>Email</th>
+                <th>role</th>
+                <th><a href="?search={{ search_query }}&department={{ department }}&sort={% if sort_by == 'joined_on' %}-joined_on{% else %}joined_on{% endif %}&per_page={{ per_page }}">Joined On {% if sort_by == 'joined_on' %}▲{% elif sort_by == '-joined_on' %}▼{% endif %}</a></th>
+                <th>department</th> 
+                <th><a href="?search={{ search_query }}&department={{ department }}&sort={% if sort_by == 'salary' %}-salary{% else %}salary{% endif %}&per_page={{ per_page }}">Salary {% if sort_by == 'salary' %}▲{% elif sort_by == '-salary' %}▼{% endif %}</a></th>
+            </tr>
+            </thead>
+        <tbody>
+            {% for employee in employees %}
+            <tr>
+                <td>{{ forloop.counter0|add:employees.start_index }}</td>
+                <td>{{ employee.name }}</td>
+                <td>{{ employee.email }}</td>
+                <td>{{ employee.role }}</td>
+                <td>{{ employee.joined_on }}</td>
+                <td>{{ employee.department }}</td>
+                <td>{{ employee.salary }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">No employees found!</td>
+            </tr>
+
+            {% endfor %}
+        </tbody>
+    </table>
+    <div class="pagination">
+        {% if employees.has_previous %}
+        <a href="?search={{ search_query }}&department={{ department }}&sort={{ sort_by }}&per_page={{ per_page }}&page={{ employees.previous_page_number }}">Previous</a>
+    {% endif %}
+
+        {% for num in employees.paginator.page_range %}
+            {% if employees.number == num %}
+                <strong>{{ num }}</strong>
+            {% else %}
+                <a href="?search={{ search_query }}&department={{ department }}&sort={{ sort_by }}&per_page={{ per_page }}&page={{ num }}">{{ num }}</a>
+            {% endif %}
+        {% endfor %}
+
+    {% if employees.has_next %}
+        <a href="?search={{ search_query }}&department={{ department }}&sort={{ sort_by }}&per_page={{ per_page }}&page={{ employees.next_page_number }}">Next</a>
+    {% endif %}
+    </div>
+    </body>
+    </html>

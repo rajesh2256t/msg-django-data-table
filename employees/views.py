@@ -6,6 +6,7 @@ def employee_list(request):
     employees = Employee.objects.all()
     search_query = request.GET.get('search', '')
     department = request.GET.get('department', '')
+    print("Selected Department:", department)
     sort_by = request.GET.get('sort', '')
     if search_query:
         employees = Employee.objects.filter(
